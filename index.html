@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="深圳水库生物调查数据统计分析平台 — 按年份与水期调阅浮游植物、浮游动物、鱼类、水质、湖库岸带与缓冲带面积数据">
+<title>深圳水库生物调查数据平台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳转到主要内容</a>
+
+<svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s7 8 7 13a7 7 0 1 1-14 0c0-5 7-13 7-13z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9m0 0L7 14m5-5l5 5M4 7V4h16v3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0l-1 14H7L6 7"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M3 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M3 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M12 3s5 6 5 9a5 5 0 0 1-10 0c0-3 5-9 5-9z"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c3-5 8-6 12-3l4-3v12l-4-3c-4 3-9 2-12-3z"/><circle cx="9" cy="11" r="0.8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-algae" viewBox="0 0 24 24"><path d="M12 21V8M12 12c-3 0-5-2-5-5 3 0 5 2 5 5zM12 9c3 0 5-2 5-5-3 0-5 2-5 5zM12 16c-3 0-5-2-5-5 3 0 5 2 5 5z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16zM4 20c4-6 8-9 14-12"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/></symbol>
+  <symbol id="i-location" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-reservoir" viewBox="0 0 24 24"><path d="M3 17c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M3 21c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2M6 14l6-9 6 9"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M18 12H9"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ============ LOGIN GATE ============ -->
+  <section id="view-login" class="view view-login is-active" aria-labelledby="login-title">
+    <div class="login-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <defs><linearGradient id="loginG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#134E4A"/><stop offset=".5" stop-color="#0F766E"/><stop offset="1" stop-color="#115E59"/></linearGradient></defs>
+        <rect width="1440" height="900" fill="url(#loginG)"/>
+        <circle cx="1180" cy="180" r="120" fill="#5EEAD4" opacity=".12"/>
+        <circle cx="260" cy="720" r="180" fill="#2DD4BF" opacity=".08"/>
+        <path d="M0 700 C260 640 460 760 760 700 S1180 640 1440 720 L1440 900 L0 900Z" fill="#CCFBF1" opacity=".12"/>
+      </svg>
+    </div>
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="login-brand-icon"><svg aria-hidden="true"><use href="#i-drop"></use></svg></span>
+        <span>深圳水库生物调查数据平台</span>
+      </div>
+      <h1 id="login-title">登录以继续</h1>
+      <p id="login-sub" class="login-sub">请输入本机账号的用户名与密码。</p>
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-field">
+          <label for="login-username">用户名</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="form-field">
+          <label for="login-password">密码</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-field" id="login-confirm-field" hidden>
+          <label for="login-confirm">确认密码</label>
+          <input id="login-confirm" name="confirm" type="password" autocomplete="new-password">
+        </div>
+        <p id="login-error" class="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-lg login-submit" id="login-submit"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> 登录</button>
+      </form>
+      <button type="button" class="link-btn" id="login-toggle">还没有账号？创建一个本机账号</button>
+      <div class="login-notice">
+        <strong>演示说明</strong>：这是本机登录门，账号信息仅保存在当前浏览器，不具备真实鉴权与跨设备同步能力，正式使用请开通云服务。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COVER ============ -->
+  <section id="view-cover" class="view is-active" aria-labelledby="cover-title">
+    <header class="site-header">
+      <div class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-drop"></use></svg>
+        <span>深圳水库生物调查数据平台</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm header-enter" data-go-library>进入数据库 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+        <span class="user-chip"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span class="user-name"></span></span>
+        <button class="icon-btn logout-btn" data-logout aria-label="退出登录" title="退出登录"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <svg viewBox="0 0 1440 620" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#134E4A"/><stop offset=".55" stop-color="#0F766E"/><stop offset="1" stop-color="#115E59"/></linearGradient>
+              <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99F6E4" stop-opacity=".55"/><stop offset="1" stop-color="#5EEAD4" stop-opacity=".15"/></linearGradient>
+            </defs>
+            <rect width="1440" height="620" fill="url(#skyG)"/>
+            <circle cx="1140" cy="150" r="86" fill="#5EEAD4" opacity=".18"/>
+            <circle cx="1140" cy="150" r="52" fill="#99F6E4" opacity=".22"/>
+            <path d="M0 430 L210 300 L360 390 L560 250 L760 390 L980 280 L1200 370 L1440 260 L1440 620 L0 620Z" fill="#0B574F" opacity=".7"/>
+            <path d="M0 470 L180 370 L380 450 L600 330 L820 450 1020 360 L1240 450 L1440 370 L1440 620 L0 620Z" fill="#0A4C46" opacity=".8"/>
+            <path d="M0 500 C240 460 420 540 700 500 S1160 460 1440 510 L1440 620 L0 620Z" fill="url(#w1)"/>
+            <path d="M0 545 C260 505 460 585 760 540 S1180 505 1440 550 L1440 620 L0 620Z" fill="#CCFBF1" opacity=".16"/>
+            <path d="M0 590 C300 555 520 620 820 580 S1200 555 1440 595 L1440 620 L0 620Z" fill="#CCFBF1" opacity=".12"/>
+          </svg>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">SHENZHEN RESERVOIR ECOLOGICAL SURVEY</p>
+          <h1 id="cover-title">一库一档，<br>留存每一期水生态记录</h1>
+          <p class="hero-desc">汇集历年深圳水库浮游植物、浮游动物、鱼类、水质、湖库岸带与缓冲带面积调查数据，按年份与水期随时调阅、筛选并导出 Excel。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-go-library>进入数据库 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            <button class="btn btn-outline btn-lg" id="btn-import-cover"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> 导入我的数据</button>
+          </div>
+          <p class="hero-note" id="sample-note"></p>
+        </div>
+      </div>
+
+      <div class="stats-strip" id="stats-strip" aria-label="平台数据概览"></div>
+
+      <section class="section" aria-labelledby="feature-title">
+        <div class="section-head">
+          <h2 id="feature-title">平台能力</h2>
+          <p>从录入到调阅，一条完整的数据链路</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#i-location"></use></svg></span>
+            <h3>按水库归档</h3>
+            <p>每座水库独立档案，点击即开，六类调查数据一目了然。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#i-water"></use></svg></span>
+            <h3>按年份与水期检索</h3>
+            <p>每年枯水期、丰水期两期数据，精确筛选到点位与物种。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><svg aria-hidden="true"><use href="#i-chart"></use></svg></span>
+            <h3>筛选即导出</h3>
+            <p>当前筛选结果一键导出 Excel，并支持 Excel 批量导入与备份恢复。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>深圳水库生态调查数据平台 · 数据保存在本机浏览器，可导出备份</p>
+    </footer>
+  </section>
+
+  <!-- ============ LIBRARY ============ -->
+  <section id="view-library" class="view" hidden aria-labelledby="library-title">
+    <header class="lib-header">
+      <button class="icon-btn" data-go-cover aria-label="返回封面"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
+      <div class="lib-heading">
+        <h1 id="library-title">水库名录</h1>
+        <p class="subtitle">选择水库，查看分年份、分水期的调查数据</p>
+      </div>
+      <div class="lib-actions">
+        <span class="user-chip"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span class="user-name"></span></span>
+        <button class="btn btn-ghost btn-sm" id="btn-restore"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> 恢复备份</button>
+        <button class="btn btn-ghost btn-sm" id="btn-backup"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> 导出备份</button>
+        <button class="btn btn-ghost btn-sm" id="btn-clear-demo">清空示例</button>
+        <button class="btn btn-ghost btn-sm" data-logout><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg> 退出</button>
+        <input type="file" id="backup-file" accept=".json" hidden>
+      </div>
+    </header>
+
+    <main class="lib-main">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="reservoir-search" type="search" placeholder="搜索水库名称…" aria-label="搜索水库名称">
+        </div>
+        <div class="filter-field">
+          <label for="basin-filter">所属流域</label>
+          <select id="basin-filter"><option value="">全部流域</option></select>
+        </div>
+        <span class="result-count" id="library-count" role="status"></span>
+      </div>
+
+      <div class="reservoir-grid" id="reservoir-grid"></div>
+      <div class="empty-state" id="library-empty" hidden>
+        <svg class="empty-icon" aria-hidden="true"><use href="#i-reservoir"></use></svg>
+        <h3>没有匹配的水库</h3>
+        <p>试试更换搜索词或流域筛选。</p>
+      </div>
+    </main>
+  </section>
+</div>
+
+<!-- ============ DETAIL MODAL ============ -->
+<div class="overlay" id="detail-overlay" hidden>
+  <div class="modal modal-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <header class="modal-header">
+      <div>
+        <h2 id="detail-title">水库名称</h2>
+        <p id="detail-sub" class="modal-sub"></p>
+      </div>
+      <button class="icon-btn" id="btn-close-detail" aria-label="关闭详情"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="数据类别" id="category-tabs"></div>
+
+    <div class="modal-body">
+      <div class="filter-row">
+        <div class="filter-field"><label for="year-filter">年份</label><select id="year-filter"><option value="">全部年份</option></select></div>
+        <div class="filter-field"><label for="period-filter">水期</label><select id="period-filter"><option value="">全部水期</option><option value="丰水期">丰水期</option><option value="枯水期">枯水期</option></select></div>
+        <div class="filter-field"><label for="site-filter">点位</label><select id="site-filter"><option value="">全部点位</option></select></div>
+        <div class="search-wrap small"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="row-search" type="search" placeholder="搜索物种 / 指标…" aria-label="搜索表格内容"></div>
+        <button class="btn btn-ghost btn-sm" id="btn-reset-filter">重置</button>
+      </div>
+
+      <div class="mini-stats" id="mini-stats"></div>
+
+      <div class="table-actions">
+        <button class="btn btn-primary btn-sm" id="btn-export-excel"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> 导出 Excel（筛选后）</button>
+        <button class="btn btn-outline btn-sm" id="btn-import-excel"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg> 导入 Excel</button>
+        <button class="btn btn-outline btn-sm" id="btn-add-record"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> 新增记录</button>
+        <input type="file" id="excel-file" accept=".xlsx,.xls" hidden>
+      </div>
+
+      <div class="table-wrap" id="table-wrap">
+        <table id="data-table">
+          <caption class="sr-only" id="table-caption">数据表格</caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+        <div class="empty-state table-empty" id="table-empty" hidden>
+          <svg class="empty-icon" aria-hidden="true"><use href="#i-chart"></use></svg>
+          <h3>当前筛选暂无数据</h3>
+          <p>调整筛选条件，或导入 / 新增记录。</p>
+        </div>
+      </div>
+      <div class="table-footer"><span id="table-count" role="status"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RECORD MODAL ============ -->
+<div class="overlay" id="record-overlay" hidden>
+  <div class="modal modal-form" role="dialog" aria-modal="true" aria-labelledby="record-title">
+    <header class="modal-header">
+      <h2 id="record-title">新增记录</h2>
+      <button class="icon-btn" id="btn-close-record" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </header>
+    <form id="record-form" class="record-form">
+      <div class="form-grid" id="record-fields"></div>
+      <footer class="form-footer">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-record">取消</button>
+        <button type="submit" class="btn btn-primary">保存记录</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" role="status" aria-live="polite"></div>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

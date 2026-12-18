@@ -1,0 +1,25 @@
+# ===== 构建产物 =====
+backend/target/
+frontend-vue/dist/
+frontend-vue/node_modules/
+node_modules/
+
+# ===== 测试/临时产物 =====
+.test/
+*.test-export.xlsx
+**/.test-export.xlsx
+
+# ===== IDE / 系统 =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 本地敏感配置（如后续加入真实密钥） =====
+.env
+.env.local
