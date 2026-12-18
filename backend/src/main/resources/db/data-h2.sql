@@ -11,7 +11,17 @@ INSERT INTO reservoir(code, name, basin, district) VALUES
  ('ZKT','三洲田水库','盐田河流域','盐田区'),
  ('GK','甘坑水库','龙岗河流域','龙岗区'),
  ('ZQ','正坑水库','深圳湾流域','南山区'),
- ('HX','横坑水库','坪山河流域','坪山区');
+ ('HX','横坑水库','坪山河流域','坪山区'),
+ ('DC','东涌水库',NULL,'大鹏新区'),
+ ('DML','打马坜水库',NULL,'大鹏新区'),
+ ('SZK','松子坑水库',NULL,'坪山区'),
+ ('LWT','罗屋田水库',NULL,'大鹏新区'),
+ ('QK','茜坑水库',NULL,'龙华区'),
+ ('CA','赤坳水库',NULL,'坪山区'),
+ ('TLJ','铜锣径水库',NULL,'龙岗区'),
+ ('XC','香车水库',NULL,'大鹏新区'),
+ ('EJ','鹅颈水库',NULL,'光明区'),
+ ('LK','龙口水库',NULL,'龙岗区');
 
 -- 示例记录：payload_json 依 category 而定
 INSERT INTO survey_record(reservoir_id, category, sample_date, year, period, basin, site, seq_no, payload_json, created_by) VALUES
