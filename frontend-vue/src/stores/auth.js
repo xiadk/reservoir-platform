@@ -15,6 +15,10 @@ export const useAuthStore = defineStore('auth', () => {
     return data
   }
 
+  function setUser(u) {
+    user.value = u
+  }
+
   function logout() {
     token.value = ''
     user.value = null
@@ -24,5 +28,5 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isAdmin = () => user.value?.role === 'ADMIN'
 
-  return { token, user, login, logout, isAdmin }
+  return { token, user, login, logout, setUser, isAdmin }
 })

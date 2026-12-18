@@ -33,7 +33,6 @@ async function submit() {
       <label>密码<input v-model="password" type="password" autocomplete="current-password" required /></label>
       <p v-if="error" class="error">{{ error }}</p>
       <button type="submit" :disabled="loading">{{ loading ? '登录中…' : '登录' }}</button>
-      <p class="muted small">默认账号：admin / Admin@123456（ADMIN），demo / Demo@123456（USER）</p>
     </form>
   </div>
 </template>

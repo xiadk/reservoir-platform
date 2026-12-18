@@ -10,6 +10,8 @@ import com.pcxx.reservoir.module.record.dto.RecordQuery;
 import com.pcxx.reservoir.module.record.dto.RecordSaveRequest;
 import com.pcxx.reservoir.module.record.meta.CategoryMeta;
 import com.pcxx.reservoir.module.record.service.RecordService;
+import com.pcxx.reservoir.module.record.service.SmartImportService;
+import com.pcxx.reservoir.module.record.vo.ImportResultVO;
 import com.pcxx.reservoir.module.record.vo.RecordVO;
 import com.pcxx.reservoir.module.record.vo.StatsVO;
 import com.pcxx.reservoir.util.ExcelUtil;
@@ -38,6 +40,7 @@ public class RecordController {
 
     private final RecordService recordService;
     private final ExcelUtil excelUtil;
+    private final SmartImportService smartImportService;
 
     @Operation(summary = "分页筛选记录")
     @GetMapping
@@ -130,5 +133,13 @@ public class RecordController {
             throw new BusinessException("导入失败: " + e.getMessage());
         }
         return Result.ok(count.get());
+    }
+
+    @Operation(summary = "智能导入调查表（ADMIN，自动识别重复表头/日期序列号/点位）")
+    @PostMapping("/import-smart")
+    @PreAuthorize("hasRole('ADMIN')")
+    public Result<ImportResultVO> importSmart(@RequestParam("file") MultipartFile file,
+                                              @RequestParam(value = "category", required = false) String category) {
+        return Result.ok(smartImportService.importSurvey(file, category));
     }
 }

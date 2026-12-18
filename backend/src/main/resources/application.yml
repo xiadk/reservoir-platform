@@ -33,7 +33,7 @@ app:
     secret: ${APP_JWT_SECRET:reservoir-platform-local-dev-secret-key-please-change-in-prod-2026}
     expiration-ms: 86400000   # 24h
   cors:
-    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:8765}
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5175,http://127.0.0.1:5175,http://localhost:8765}
 
 springdoc:
   swagger-ui:
