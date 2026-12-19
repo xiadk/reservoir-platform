@@ -63,6 +63,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.PUT, "/api/auth/users/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/auth/users/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/records/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/reservoirs").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/reservoirs/**").hasRole("ADMIN")
                 .requestMatchers("/api/**").authenticated()
                 .anyRequest().permitAll())
             .authenticationProvider(authenticationProvider())

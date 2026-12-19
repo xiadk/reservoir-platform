@@ -27,7 +27,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public Result<Void> handleValid(MethodArgumentNotValidException e) {
         String msg = e.getBindingResult().getFieldErrors().stream()
-                .findFirst().map(fe -> fe.getField() + ": " + fe.getDefaultMessage())
+                .findFirst().map(fe -> fe.getDefaultMessage())
                 .orElse("参数校验失败");
         return Result.fail(ResultCode.BAD_REQUEST.getCode(), msg);
     }

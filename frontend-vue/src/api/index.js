@@ -21,6 +21,8 @@ export const metaApi = {
 
 export const reservoirApi = {
   list: () => request.get('/reservoirs'),
+  create: (data) => request.post('/reservoirs', data),
+  remove: (id) => request.delete(`/reservoirs/${id}`),
 }
 
 // 列表/统计/导出共用同一组筛选参数，保证「所见即所得」
