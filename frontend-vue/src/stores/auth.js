@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { authApi } from '../api'
 
 export const useAuthStore = defineStore('auth', () => {
@@ -26,7 +26,7 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('rz_user')
   }
 
-  const isAdmin = () => user.value?.role === 'ADMIN'
+  const isAdmin = computed(() => user.value?.role === 'ADMIN')
 
   return { token, user, login, logout, setUser, isAdmin }
 })

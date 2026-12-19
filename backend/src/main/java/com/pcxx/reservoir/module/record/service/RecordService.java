@@ -1,6 +1,7 @@
 package com.pcxx.reservoir.module.record.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.pcxx.reservoir.common.BusinessException;
@@ -128,6 +129,30 @@ public class RecordService {
     public void delete(Long id) {
         if (recordMapper.selectById(id) == null) throw new BusinessException(ResultCode.NOT_FOUND);
         recordMapper.deleteById(id);
+    }
+
+    /**
+     * 修改记录：整行覆盖公共字段与品类载荷；basin/site/seq 允许清空（显式 set，避免默认忽略 null）
+     */
+    @Transactional
+    public void update(Long id, RecordSaveRequest req) {
+        SurveyRecord exist = recordMapper.selectById(id);
+        if (exist == null) throw new BusinessException(ResultCode.NOT_FOUND);
+        validateCategory(req.getCategory());
+        Long reservoirId = req.getReservoirId() == null ? exist.getReservoirId() : req.getReservoirId();
+        LocalDate date = req.getSampleDate();
+        String payloadJson = jsonUtil.write(req.getPayload() == null ? Map.of() : req.getPayload());
+        recordMapper.update(null, new LambdaUpdateWrapper<SurveyRecord>()
+                .eq(SurveyRecord::getId, id)
+                .set(SurveyRecord::getReservoirId, reservoirId)
+                .set(SurveyRecord::getCategory, req.getCategory())
+                .set(SurveyRecord::getSampleDate, date)
+                .set(SurveyRecord::getYear, date == null ? LocalDate.now().getYear() : date.getYear())
+                .set(SurveyRecord::getPeriod, StringUtils.hasText(req.getPeriod()) ? req.getPeriod() : "丰水期")
+                .set(SurveyRecord::getBasin, req.getBasin())
+                .set(SurveyRecord::getSite, req.getSite())
+                .set(SurveyRecord::getSeqNo, req.getSeq())
+                .set(SurveyRecord::getPayloadJson, payloadJson));
     }
 
     private void fill(SurveyRecord r, RecordSaveRequest req) {

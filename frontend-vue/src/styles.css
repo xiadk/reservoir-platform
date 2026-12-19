@@ -126,4 +126,16 @@ button.link.danger { color: #b91c1c; }
 .card-del:hover { color: #dc2626; background: #fef2f2; border-color: #fecaca; }
 .card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
+/* ===== 详情页：操作列 + 修改记录弹窗 ===== */
+.row-ops { white-space: nowrap; }
+td button.edit { color: var(--primary); margin-right: 4px; }
+td button.edit:hover { text-decoration: underline; }
+.empty-row { text-align: center; padding: 24px; }
+.modal-wide { max-width: 640px; max-height: 88vh; overflow-y: auto; }
+.modal-sub { margin: -8px 0 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.form-grid label { margin-bottom: 0; }
+.form-grid label input, .form-grid label select { width: 100%; }
+@media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

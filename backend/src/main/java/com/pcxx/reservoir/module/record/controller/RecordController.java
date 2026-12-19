@@ -61,6 +61,14 @@ public class RecordController {
         return Result.ok(recordService.create(req));
     }
 
+    @Operation(summary = "修改记录（ADMIN）")
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public Result<Void> update(@PathVariable Long id, @Valid @RequestBody RecordSaveRequest req) {
+        recordService.update(id, req);
+        return Result.ok();
+    }
+
     @Operation(summary = "删除记录（ADMIN）")
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")

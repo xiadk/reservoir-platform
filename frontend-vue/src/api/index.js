@@ -30,6 +30,7 @@ export const recordApi = {
   page: (params) => request.get('/records', { params }),
   stats: (params) => request.get('/records/stats', { params }),
   create: (data) => request.post('/records', data),
+  update: (id, data) => request.put(`/records/${id}`, data),
   remove: (id) => request.delete(`/records/${id}`),
   // 智能导入：自动识别重复表头/日期序列号/点位
   importSmart: (file, category) => {
