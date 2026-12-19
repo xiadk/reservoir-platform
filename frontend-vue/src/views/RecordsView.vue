@@ -134,7 +134,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="page">
+  <div class="page page-wide">
     <h1>{{ route.query.name || '水库' }} · 调查数据</h1>
 
     <div class="tabs">
@@ -160,21 +160,25 @@ onMounted(async () => {
 
     <p class="muted">
       共 {{ total }} 条
-      <template v-if="stats"> · 点位 {{ stats.siteCount }} · 总数量 {{ stats.totalCount }} · 总生物量 {{ stats.totalBiomass }}</template>
+      <template v-if="stats">
+        · 点位 {{ stats.siteCount }}
+        · {{ activeCategory === 'phytoplankton' ? '总密度' : '总数量' }} {{ stats.totalCount }}
+        · 总生物量 {{ stats.totalBiomass }}
+      </template>
     </p>
 
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th v-for="c in columns" :key="c.key">{{ c.label }}</th><th v-if="auth.isAdmin">操作</th></tr></thead>
+    <div class="table-wrap records-table-wrap">
+      <table class="records-table">
+        <thead><tr><th v-for="c in columns" :key="c.key" :class="'col-' + c.key">{{ c.label }}</th><th v-if="auth.isAdmin" class="col-ops">操作</th></tr></thead>
         <tbody>
           <tr v-for="r in rows" :key="r.id">
             <template v-for="c in columns" :key="c.key">
-              <td v-if="c.key === 'sampleDate'">{{ r.sampleDate }}</td>
-              <td v-else-if="c.key === 'basin'">{{ r.basin }}</td>
-              <td v-else-if="c.key === 'period'">{{ r.period }}</td>
-              <td v-else-if="c.key === 'site'">{{ r.site }}</td>
-              <td v-else-if="c.key === 'seq'">{{ r.seq }}</td>
-              <td v-else>{{ r.fields?.[c.key] }}</td>
+              <td v-if="c.key === 'sampleDate'" :class="'col-' + c.key">{{ r.sampleDate }}</td>
+              <td v-else-if="c.key === 'basin'" :class="'col-' + c.key">{{ r.basin }}</td>
+              <td v-else-if="c.key === 'period'" :class="'col-' + c.key">{{ r.period }}</td>
+              <td v-else-if="c.key === 'site'" :class="'col-' + c.key">{{ r.site }}</td>
+              <td v-else-if="c.key === 'seq'" :class="'col-' + c.key">{{ r.seq }}</td>
+              <td v-else :class="['col-' + c.key, c.type === 'num' ? 'num' : '']">{{ r.fields?.[c.key] }}</td>
             </template>
             <td v-if="auth.isAdmin" class="row-ops">
               <button class="edit" @click="openEdit(r)">修改</button>

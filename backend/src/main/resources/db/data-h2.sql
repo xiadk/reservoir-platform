@@ -25,8 +25,8 @@ INSERT INTO reservoir(code, name, basin, district) VALUES
 
 -- 示例记录：payload_json 依 category 而定
 INSERT INTO survey_record(reservoir_id, category, sample_date, year, period, basin, site, seq_no, payload_json, created_by) VALUES
- (1,'phytoplankton','2024-07-12',2024,'丰水期','深圳河流域','库心 S1',1,'{"order":"硅藻门","family":"舟形藻科","genus":"舟形藻属","species":"舟形藻","latin":"Navicula sp.","count":320,"biomass":1.25,"totalCount":2560,"totalBiomass":10.0}',1),
- (1,'phytoplankton','2024-01-18',2024,'枯水期','深圳河流域','库湾 S2',1,'{"order":"绿藻门","family":"栅藻科","genus":"栅藻属","species":"斜生栅藻","latin":"Scenedesmus obliquus","count":180,"biomass":0.86,"totalCount":1440,"totalBiomass":6.88}',1),
+ (1,'phytoplankton','2024-07-12',2024,'丰水期','深圳河流域','库心 S1',1,'{"phylum":"硅藻门","chineseName":"舟形藻","latin":"Navicula sp.","density":320,"biomass":1.25,"totalDensity":2560,"totalBiomass":10.0,"remark":null}',1),
+ (1,'phytoplankton','2024-01-18',2024,'枯水期','深圳河流域','库湾 S2',1,'{"phylum":"绿藻门","chineseName":"斜生栅藻","latin":"Scenedesmus obliquus","density":180,"biomass":0.86,"totalDensity":1440,"totalBiomass":6.88,"remark":null}',1),
  (1,'fish','2024-07-15',2024,'丰水期','深圳河流域','坝前 S3',1,'{"order":"鲤形目","family":"鲤科","genus":"鲫属","species":"鲫鱼","latin":"Carassius auratus","count":56,"biomass":12.5,"totalCount":448,"totalBiomass":100.0}',1),
  (1,'water','2024-07-12',2024,'丰水期','深圳河流域','库心 S1',1,'{"item":"溶解氧","value":7.8,"unit":"mg/L","grade":"Ⅱ类","compliance":"达标"}',1),
  (1,'littoral','2024-07-12',2024,'丰水期','深圳河流域','岸带 A1',1,'{"zoneType":"自然岸带","width":18,"coverage":76,"dominant":"香根草","disturbance":"低"}',1),

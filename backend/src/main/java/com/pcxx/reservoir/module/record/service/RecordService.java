@@ -102,7 +102,8 @@ public class RecordService {
         for (RecordVO r : rows) {
             Map<String, Object> f = r.getFields();
             if (f != null) {
-                s.setTotalCount(s.getTotalCount() + num(f.get("totalCount")));
+                // 浮游植物没有 totalCount，用总密度兜底
+                s.setTotalCount(s.getTotalCount() + num(f.get("totalCount") != null ? f.get("totalCount") : f.get("totalDensity")));
                 s.setTotalBiomass(s.getTotalBiomass() + num(f.get("totalBiomass")));
             }
         }

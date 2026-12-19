@@ -42,7 +42,19 @@ public class SmartImportService {
             Map.entry("种", "species"), Map.entry("拉丁文名", "latin"),
             Map.entry("数量（尾）", "count"), Map.entry("数量(尾)", "count"),
             Map.entry("生物量(g)", "biomass"), Map.entry("总数量（尾）", "totalCount"),
-            Map.entry("总数量(尾)", "totalCount"), Map.entry("总生物量(g)", "totalBiomass")
+            Map.entry("总数量(尾)", "totalCount"), Map.entry("总生物量(g)", "totalBiomass"),
+            // 浮游植物专用表头
+            Map.entry("门类", "phylum"), Map.entry("中文名", "chineseName"),
+            Map.entry("密度(cells/L)", "density"), Map.entry("密度（cells/L）", "density"),
+            Map.entry("生物量(mg/L)", "biomass"), Map.entry("生物量（mg/L）", "biomass"),
+            Map.entry("总密度(cells/L)", "totalDensity"), Map.entry("总密度（cells/L）", "totalDensity"),
+            Map.entry("总生物量(mg/L)", "totalBiomass"), Map.entry("总生物量（mg/L）", "totalBiomass"),
+            Map.entry("备注", "remark")
+    );
+
+    /** 需要按数值解析的 payload 字段 */
+    private static final Set<String> NUMERIC_KEYS = Set.of(
+            "count", "biomass", "totalCount", "totalBiomass", "density", "totalDensity"
     );
 
     /** 表头行识别：首列等于"采样日期" */
@@ -110,7 +122,7 @@ public class SmartImportService {
                 }
             }
             // 关键字段缺失则跳过（避免把汇总行当数据）
-            if (!rec.containsKey("species") || !rec.containsKey("site")) {
+            if (!(rec.containsKey("species") || rec.containsKey("chineseName")) || !rec.containsKey("site")) {
                 result.setSkipped(result.getSkipped() + 1);
                 continue;
             }
@@ -149,9 +161,7 @@ public class SmartImportService {
                 String key = e.getKey();
                 if (Set.of("sampleDate", "basin", "period", "site", "seq").contains(key)) continue;
                 if (!allowed.contains(key)) continue;
-                Object val = ("count".equals(key) || "biomass".equals(key)
-                        || "totalCount".equals(key) || "totalBiomass".equals(key))
-                        ? parseDouble(e.getValue()) : e.getValue();
+                Object val = NUMERIC_KEYS.contains(key) ? parseDouble(e.getValue()) : e.getValue();
                 payload.put(key, val);
             }
             req.setPayload(payload);

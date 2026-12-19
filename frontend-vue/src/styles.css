@@ -138,4 +138,34 @@ td button.edit:hover { text-decoration: underline; }
 .form-grid label input, .form-grid label select { width: 100%; }
 @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
 
+/* ===== 详情页表格：铺满整页、固定布局、不出现横向滚动条 ===== */
+.page-wide { max-width: none; width: 100%; padding: 20px 24px 28px; }
+.records-table-wrap { overflow-x: visible; }
+.records-table { table-layout: fixed; width: 100%; min-width: 0; font-size: 12.5px; }
+.records-table th, .records-table td {
+  padding: 8px 6px; white-space: normal; word-break: break-word; overflow-wrap: anywhere;
+  vertical-align: top; line-height: 1.4;
+}
+.records-table th { font-weight: 600; font-size: 12.5px; }
+.records-table td.num { font-variant-numeric: tabular-nums; }
+/* 定宽列：日期/水期/点位/序号/门类/各类数值/操作；中文名、拉丁文名、备注自适应均分剩余宽度 */
+.records-table .col-sampleDate { width: 88px; }
+.records-table .col-period { width: 58px; }
+.records-table .col-site { width: 96px; }
+.records-table .col-seq { width: 44px; }
+.records-table .col-basin { width: 100px; }
+.records-table .col-phylum { width: 60px; }
+.records-table .col-density { width: 84px; }
+.records-table .col-biomass { width: 82px; }
+.records-table .col-totalDensity { width: 90px; }
+.records-table .col-totalBiomass { width: 90px; }
+.records-table .col-ops { width: 92px; }
+.records-table td.row-ops { white-space: nowrap; }
+.records-table td.row-ops button { padding: 0 1px; }
+@media (max-width: 860px) {
+  .page-wide { padding: 16px 12px 24px; }
+  .records-table-wrap { overflow-x: auto; }
+  .records-table { min-width: 760px; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

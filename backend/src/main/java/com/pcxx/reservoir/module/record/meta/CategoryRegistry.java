@@ -20,6 +20,22 @@ public class CategoryRegistry {
             new ColumnMeta("seq", "序号", "num")
     );
 
+    /** 浮游植物专属列：不含所属流域，表头按用户要求固定 */
+    private static final List<ColumnMeta> PHYTO = List.of(
+            new ColumnMeta("sampleDate", "采样日期", "date"),
+            new ColumnMeta("period", "水期", "period"),
+            new ColumnMeta("site", "点位", "text"),
+            new ColumnMeta("seq", "序号", "num"),
+            new ColumnMeta("phylum", "门类", "text"),
+            new ColumnMeta("chineseName", "中文名", "text"),
+            new ColumnMeta("latin", "拉丁文名", "text"),
+            new ColumnMeta("density", "密度(cells/L)", "num"),
+            new ColumnMeta("biomass", "生物量(mg/L)", "num"),
+            new ColumnMeta("totalDensity", "总密度(cells/L)", "num"),
+            new ColumnMeta("totalBiomass", "总生物量(mg/L)", "num"),
+            new ColumnMeta("remark", "备注", "text")
+    );
+
     private static final List<ColumnMeta> BIO = List.of(
             new ColumnMeta("order", "目", "text"),
             new ColumnMeta("family", "科", "text"),
@@ -36,7 +52,7 @@ public class CategoryRegistry {
 
     public CategoryRegistry() {
         List<CategoryMeta> all = List.of(
-                new CategoryMeta("phytoplankton", "浮游植物", merge(COMMON, BIO)),
+                new CategoryMeta("phytoplankton", "浮游植物", PHYTO),
                 new CategoryMeta("zooplankton", "浮游动物", merge(COMMON, BIO)),
                 new CategoryMeta("fish", "鱼类", merge(COMMON, BIO)),
                 new CategoryMeta("water", "水质", merge(COMMON, List.of(
